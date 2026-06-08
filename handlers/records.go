@@ -14,11 +14,11 @@ import (
 )
 
 type RecordInput struct {
-	Title       string `json:"title"`
-	DomainID    int    `json:"domain_id"`
-	Description string `json:"description"`
-	Date        string `json:"date"`
-	ProofLink   string `json:"proof_link"`
+	Title       string  `json:"title"`
+	DomainID    int     `json:"domain_id"`
+	Description string  `json:"description"`
+	Date        *string `json:"date"`
+	ProofLink   string  `json:"proof_link"`
 }
 
 func SubmitRecord(w http.ResponseWriter, r *http.Request) {
@@ -38,7 +38,7 @@ func SubmitRecord(w http.ResponseWriter, r *http.Request) {
 		studentID, input.DomainID, input.Title, input.Description, input.Date, input.ProofLink,
 	)
 	if err != nil {
-		http.Error(w, "Error saving record", http.StatusInternalServerError)
+		http.Error(w, "Error saving record: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
 
