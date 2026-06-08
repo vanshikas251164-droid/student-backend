@@ -24,5 +24,14 @@ services:
     depends_on:
       - db
 
+  frontend:
+    build: ../student-portal
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:
